@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>JobAI — AI Job Application Assistant</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=Epilogue:ital,wght@0,300;0,400;0,500;1,300&family=JetBrains+Mono:wght@300;400;500&display=swap" rel="stylesheet" />
+</head>
+<body>
+
+  <div class="bg-orbs">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+  </div>
+
+  <header class="header">
+    <div class="header-inner">
+      <div class="logo">
+        <div class="logo-icon">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20 7H4a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2z"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>
+        </div>
+        <span>JobAI</span>
+      </div>
+      <div class="header-badges">
+        <span class="badge">4 AI Modes</span>
+        <span class="badge badge-live">● Live</span>
+      </div>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="hero-pill">AI-Powered Career Tools</div>
+    <h1 class="hero-title">Your unfair advantage<br /><em>in the job market.</em></h1>
+    <p class="hero-sub">Analyze job descriptions, optimize your resume, check ATS scores, and generate tailored tips — instantly.</p>
+  </section>
+
+  <div class="tabs-wrapper">
+    <div class="tabs" id="tabs">
+      <button class="tab active" data-mode="analyze">
+        <span class="tab-icon">◎</span> Analyze Job
+      </button>
+      <button class="tab" data-mode="resume-tips">
+        <span class="tab-icon">✦</span> Resume Tips
+      </button>
+      <button class="tab" data-mode="match-score">
+        <span class="tab-icon">⟳</span> ATS Match
+      </button>
+      <button class="tab" data-mode="upload">
+        <span class="tab-icon">↑</span> Upload PDF
+      </button>
+    </div>
+  </div>
+
+  <main class="main">
+
+    <!-- Single input: Analyze + Resume Tips -->
+    <div class="panel" id="panel-single">
+      <div class="input-card">
+        <div class="input-card-header">
+          <span class="input-label" id="inputLabel">Job Description</span>
+          <span class="char-count" id="charCount">0 chars</span>
+        </div>
+        <textarea id="mainInput" class="textarea" placeholder="Paste your job description here…" spellcheck="false"></textarea>
+        <div class="input-card-footer">
+          <button class="btn btn-primary" id="runBtn">
+            <span class="btn-text">Analyze</span>
+            <span class="btn-arrow">→</span>
+          </button>
+          <button class="btn btn-ghost" id="clearBtn">Clear</button>
+          <span class="hint">⌘↵ to run</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- ATS Match: two side-by-side inputs -->
+    <div class="panel hidden" id="panel-match">
+      <div class="match-grid">
+        <div class="input-card">
+          <div class="input-card-header">
+            <span class="input-label">Job Description</span>
+            <span class="char-count" id="charCountJob">0 chars</span>
+          </div>
+          <textarea id="jobInput" class="textarea" placeholder="Paste job description…" spellcheck="false"></textarea>
+        </div>
+        <div class="input-card">
+          <div class="input-card-header">
+            <span class="input-label">Your Resume</span>
+            <span class="char-count" id="charCountResume">0 chars</span>
+          </div>
+          <textarea id="resumeInput" class="textarea" placeholder="Paste your resume text…" spellcheck="false"></textarea>
+        </div>
+      </div>
+      <div class="match-actions">
+        <button class="btn btn-primary" id="matchBtn">
+          <span class="btn-text">Calculate Score</span>
+          <span class="btn-arrow">→</span>
+        </button>
+        <button class="btn btn-ghost" id="clearMatchBtn">Clear All</button>
+      </div>
+    </div>
+
+    <!-- PDF Upload -->
+    <div class="panel hidden" id="panel-upload">
+      <div class="upload-zone" id="uploadZone">
+        <div class="upload-icon">
+          <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+        </div>
+        <p class="upload-title">Drop your PDF resume</p>
+        <p class="upload-sub">or click to browse files</p>
+        <input type="file" id="fileInput" accept=".pdf" hidden />
+        <button class="btn btn-outline" id="browseBtn">Browse Files</button>
+      </div>
+      <div class="upload-success hidden" id="uploadSuccess">
+        <div class="success-bar">
+          <span class="success-tick">✓</span>
+          <span id="fileName">resume.pdf uploaded</span>
+          <button class="btn btn-primary btn-sm" id="useResumeBtn">Get Tips →</button>
+        </div>
+        <div class="input-card" style="margin-top:1.2rem;">
+          <div class="input-card-header">
+            <span class="input-label">Extracted Text</span>
+          </div>
+          <textarea id="extractedText" class="textarea" readonly style="min-height:200px;opacity:0.8;"></textarea>
+        </div>
+      </div>
+    </div>
+
+    <!-- Output -->
+    <div class="output-panel" id="outputPanel">
+      <div class="output-header">
+        <span class="output-label" id="outputLabel">Output</span>
+        <button class="icon-btn" id="copyBtn">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+          Copy
+        </button>
+      </div>
+      <div class="output-body" id="outputBody">
+        <div class="empty-state">
+          <div class="empty-glyph">◈</div>
+          <p>Results appear here</p>
+        </div>
+      </div>
+    </div>
+
+  </main>
+
+  <div class="toast" id="toast"></div>
+  <script src="script.js"></script>
+</body>
+</html>
